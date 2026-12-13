@@ -306,10 +306,7 @@ AI tools were used throughout the development of Eventora as development assista
 **1. ChatGPT**
 
 I used ChatGPT for:
-<<<<<<< Updated upstream
-=======
-
-> > > > > > > Stashed changes
+Updated upstream - Stashed changes
 
 - Planning the project structure and backend implementation.
 - Understanding Django REST Framework, serializers, views, models, and JWT authentication.
@@ -322,10 +319,7 @@ I used ChatGPT for:
 **2. GitHub Copilot**
 
 I used GitHub Copilot during development to:
-<<<<<<< Updated upstream
-=======
-
-> > > > > > > Stashed changes
+Updated upstream - Stashed changes
 
 - Assist with writing and completing code.
 - Suggest code improvements and implementation approaches.
@@ -337,10 +331,7 @@ I used GitHub Copilot during development to:
 AI-generated suggestions were treated as assistance rather than automatically accepted solutions. I reviewed the suggested code, integrated changes into the project, and tested important application workflows.
 
 I manually verified functionality including:
-<<<<<<< Updated upstream
-=======
-
-> > > > > > > Stashed changes
+Updated upstream -Stashed changes
 
 - Customer registration and login.
 - Admin and customer permissions.
