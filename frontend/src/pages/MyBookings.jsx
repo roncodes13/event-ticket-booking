@@ -3,14 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Ticket,
   CalendarDays,
-  MapPin,
   ArrowLeft,
   RefreshCw,
   LoaderCircle,
   XCircle,
   CheckCircle,
-  Clock,
   AlertCircle,
+  ShieldAlert,
+  X,
 } from "lucide-react";
 
 const API_URL = "https://event-ticket-booking-pd6l.onrender.com/api/bookings/";
@@ -50,6 +50,7 @@ function MyBookings() {
   const [error, setError] = useState("");
   const [cancellingId, setCancellingId] = useState(null);
   const [successMessage, setSuccessMessage] = useState("");
+  const [selectedBooking, setSelectedBooking] = useState(null);
 
   function getToken() {
     return localStorage.getItem("accessToken");
@@ -123,13 +124,21 @@ function MyBookings() {
     fetchBookings();
   }, []);
 
-  async function cancelBooking(bookingId) {
-    const confirmed = window.confirm(
-      "Are you sure you want to cancel this booking? This action cannot be undone.",
-    );
+  function openCancelModal(booking) {
+    setError("");
+    setSuccessMessage("");
+    setSelectedBooking(booking);
+  }
 
-    if (!confirmed) return;
+  function closeCancelModal() {
+    if (cancellingId !== null) return;
+    setSelectedBooking(null);
+  }
 
+  async function confirmCancellation() {
+    if (!selectedBooking || cancellingId !== null) return;
+
+    const bookingId = selectedBooking.id;
     const token = getToken();
 
     if (!token) {
@@ -182,6 +191,8 @@ function MyBookings() {
       setSuccessMessage(
         `Booking #${bookingId} has been cancelled successfully.`,
       );
+
+      setSelectedBooking(null);
     } catch (err) {
       console.error("Cancellation error:", err);
       setError(err.message || "Unable to cancel booking.");
@@ -384,24 +395,12 @@ function MyBookings() {
 
                         {!isCancelled && (
                           <button
-                            onClick={() => cancelBooking(booking.id)}
-                            disabled={isCancelling}
-                            className="flex items-center gap-2 rounded-lg border border-red-500/20 px-4 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                            onClick={() => openCancelModal(booking)}
+                            disabled={isCancelling || cancellingId !== null}
+                            className="flex items-center gap-2 rounded-lg border border-red-500/20 px-4 py-2 text-sm font-medium text-red-400 transition hover:border-red-500/50 hover:bg-red-500/10 disabled:opacity-50"
                           >
-                            {isCancelling ? (
-                              <>
-                                <LoaderCircle
-                                  size={15}
-                                  className="animate-spin"
-                                />
-                                Cancelling...
-                              </>
-                            ) : (
-                              <>
-                                <XCircle size={15} />
-                                Cancel booking
-                              </>
-                            )}
+                            <XCircle size={15} />
+                            Cancel booking
                           </button>
                         )}
                       </div>
@@ -413,6 +412,126 @@ function MyBookings() {
           )}
         </section>
       </main>
+
+      {/* Modern cancellation confirmation modal */}
+      {selectedBooking && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-md"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closeCancelModal();
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cancel-title"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#15151b] p-6 shadow-2xl shadow-black/50 sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={closeCancelModal}
+              disabled={cancellingId !== null}
+              aria-label="Close confirmation"
+              className="absolute right-5 top-5 rounded-full p-2 text-zinc-500 transition hover:bg-white/10 hover:text-white disabled:opacity-40"
+            >
+              <X size={19} />
+            </button>
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10 text-red-400">
+              <ShieldAlert size={28} />
+            </div>
+
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-red-400">
+              Cancellation request
+            </p>
+
+            <h2
+              id="cancel-title"
+              className="mt-2 text-2xl font-bold tracking-tight"
+            >
+              Cancel your booking?
+            </h2>
+
+            <p className="mt-3 text-sm leading-6 text-zinc-400">
+              You're about to cancel this reservation. Please review the booking
+              details before continuing.
+            </p>
+
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <p className="font-semibold text-white">
+                {selectedBooking.event_name ||
+                  `Event #${selectedBooking.event}`}
+              </p>
+
+              <div className="mt-4 flex items-center justify-between text-sm">
+                <span className="text-zinc-500">Booking ID</span>
+                <span className="font-medium text-zinc-200">
+                  #{selectedBooking.id}
+                </span>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between text-sm">
+                <span className="text-zinc-500">Tickets</span>
+                <span className="font-medium text-zinc-200">
+                  {selectedBooking.tickets}
+                </span>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-sm">
+                <span className="text-zinc-500">Total amount</span>
+                <span className="text-lg font-bold text-white">
+                  {formatPrice(selectedBooking.total_price)}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-500/15 bg-amber-500/[0.06] p-3">
+              <AlertCircle
+                size={18}
+                className="mt-0.5 shrink-0 text-amber-400"
+              />
+              <p className="text-xs leading-5 text-zinc-400">
+                This action cannot be undone. Your tickets will be returned to
+                the event's available seats if the cancellation succeeds.
+              </p>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={closeCancelModal}
+                disabled={cancellingId !== null}
+                className="rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white disabled:opacity-50"
+              >
+                Keep booking
+              </button>
+
+              <button
+                type="button"
+                onClick={confirmCancellation}
+                disabled={cancellingId !== null}
+                className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-950/30 transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {cancellingId !== null ? (
+                  <>
+                    <LoaderCircle size={17} className="animate-spin" />
+                    Cancelling...
+                  </>
+                ) : (
+                  <>
+                    <XCircle size={17} />
+                    Confirm cancellation
+                  </>
+                )}
+              </button>
+            </div>
+
+            <p className="mt-5 text-center text-xs text-zinc-600">
+              Eventora · Your experiences, your choice.
+            </p>
+          </div>
+        </div>
+      )}
 
       <footer className="mt-16 border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6 py-8 text-center text-sm text-zinc-500">
