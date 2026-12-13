@@ -309,7 +309,8 @@ I used ChatGPT for:
 <<<<<<< Updated upstream
 =======
 
->>>>>>> Stashed changes
+> > > > > > > Stashed changes
+
 - Planning the project structure and backend implementation.
 - Understanding Django REST Framework, serializers, views, models, and JWT authentication.
 - Developing and refining API functionality.
@@ -324,7 +325,8 @@ I used GitHub Copilot during development to:
 <<<<<<< Updated upstream
 =======
 
->>>>>>> Stashed changes
+> > > > > > > Stashed changes
+
 - Assist with writing and completing code.
 - Suggest code improvements and implementation approaches.
 - Speed up repetitive coding tasks.
@@ -338,7 +340,8 @@ I manually verified functionality including:
 <<<<<<< Updated upstream
 =======
 
->>>>>>> Stashed changes
+> > > > > > > Stashed changes
+
 - Customer registration and login.
 - Admin and customer permissions.
 - Event management.
@@ -354,6 +357,28 @@ Using AI tools helped me work more efficiently and understand unfamiliar impleme
 However, AI-generated code was not treated as automatically correct. I learned the importance of understanding the code, reviewing suggestions, testing functionality, and investigating errors instead of blindly copying solutions.
 
 This project helped me improve my understanding of full-stack development, REST APIs, authentication, database operations, deployment, and responsible AI-assisted software development.
+
+## Application Screenshots
+
+### Homepage
+
+![Homepage](docs/screenshots/01-homepage.png)
+
+### Events
+
+![Events](docs/screenshots/03-events.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](docs/screenshots/04-admin_dashboard.png)
+
+### Login
+
+![Login](docs/screenshots/05-login.png)
+
+### Signup
+
+![Signup](docs/screenshots/06-signup.png)
 
 ## Author
 
