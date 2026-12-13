@@ -12,8 +12,8 @@
 
 | Metric           | Result |
 | ---------------- | -----: |
-| Tests discovered |     13 |
-| Tests passed     |     13 |
+| Tests discovered |     15 |
+| Tests passed     |     15 |
 | Tests failed     |      0 |
 | Errors           |      0 |
 
@@ -46,7 +46,7 @@
 
 ## Execution Notes
 
-The initial test run executed all 13 tests successfully but encountered a PostgreSQL test-database cleanup error because another database session was connected.
+The initial test run executed all 15 tests successfully but encountered a PostgreSQL test-database cleanup error because another database session was connected.
 
 The test suite was subsequently run with `--keepdb` to reuse the test database.
 

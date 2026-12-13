@@ -1,6 +1,7 @@
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 
 from rest_framework import generics, serializers, status
 from rest_framework.permissions import IsAuthenticated
@@ -34,6 +35,12 @@ class BookingListCreateView(generics.ListCreateAPIView):
             except Event.DoesNotExist:
                 raise serializers.ValidationError({
                     "event": "This event no longer exists."
+                })
+
+            # Prevent booking events that have already started.
+            if event.date_time <= timezone.now():
+                raise serializers.ValidationError({
+                    "event": "You cannot book tickets for a past event or an event that has already started."
                 })
 
             if tickets > event.available_seats:
@@ -77,6 +84,12 @@ class BookingCancelAPIView(APIView):
             event = Event.objects.select_for_update().get(
                 pk=booking.event_id
             )
+
+            # Prevent cancellation after the event has started.
+            if event.date_time <= timezone.now():
+                raise serializers.ValidationError(
+                    "You cannot cancel a booking after the event has started."
+                )
 
             new_available_seats = (
                 event.available_seats + booking.tickets
