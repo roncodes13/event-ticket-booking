@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Ticket, Mail, Lock, ArrowRight } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000/api/accounts";
+const API_URL = "https://event-ticket-booking-pd6l.onrender.com/api/accounts";
 
 function Login() {
   const navigate = useNavigate();

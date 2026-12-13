@@ -9,7 +9,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000/api/accounts";
+const API_URL = "https://event-ticket-booking-pd6l.onrender.com/api/accounts";
 
 function Signup() {
   const navigate = useNavigate();

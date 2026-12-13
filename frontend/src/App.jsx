@@ -28,7 +28,7 @@ import Signup from "./pages/Signup";
 import MyBookings from "./pages/MyBookings";
 import AdminDashboard from "./pages/AdminDashboard";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "https://event-ticket-booking-pd6l.onrender.com/api";
 const EVENTS_URL = `${API_URL}/events/`;
 const BOOKINGS_URL = `${API_URL}/bookings/`;
 
