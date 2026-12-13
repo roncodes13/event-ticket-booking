@@ -297,6 +297,52 @@ Automated test coverage and a formal TDD commit sequence should be documented se
 - Booking receipts and downloadable tickets.
 - Improved event analytics for administrators.
 
+## My AI Usage
+
+AI tools were used throughout the development of Eventora as development assistants. I used **ChatGPT** and **GitHub Copilot** to improve my development workflow, understand implementation approaches, troubleshoot errors, and refine the application.
+
+### AI Tools Used
+
+**1. ChatGPT**
+
+I used ChatGPT for:
+- Planning the project structure and backend implementation.
+- Understanding Django REST Framework, serializers, views, models, and JWT authentication.
+- Developing and refining API functionality.
+- Troubleshooting database configuration, migrations, CORS, and deployment issues.
+- Understanding frontend and backend integration.
+- Improving the user interface and cancellation confirmation experience.
+- Reviewing implementation decisions and explaining errors.
+
+**2. GitHub Copilot**
+
+I used GitHub Copilot during development to:
+- Assist with writing and completing code.
+- Suggest code improvements and implementation approaches.
+- Speed up repetitive coding tasks.
+- Help understand and resolve coding issues.
+
+### How I Used AI Responsibly
+
+AI-generated suggestions were treated as assistance rather than automatically accepted solutions. I reviewed the suggested code, integrated changes into the project, and tested important application workflows.
+
+I manually verified functionality including:
+- Customer registration and login.
+- Admin and customer permissions.
+- Event management.
+- Ticket booking and seat availability.
+- Booking cancellation and seat restoration.
+- Frontend and backend integration.
+- Responsive behaviour on desktop and mobile.
+
+### My Reflection
+
+Using AI tools helped me work more efficiently and understand unfamiliar implementation details. They were particularly useful when troubleshooting backend configuration, integrating APIs, and improving the frontend experience.
+
+However, AI-generated code was not treated as automatically correct. I learned the importance of understanding the code, reviewing suggestions, testing functionality, and investigating errors instead of blindly copying solutions.
+
+This project helped me improve my understanding of full-stack development, REST APIs, authentication, database operations, deployment, and responsible AI-assisted software development.
+
 ## Author
 
 **Mouqueer Anwar**
